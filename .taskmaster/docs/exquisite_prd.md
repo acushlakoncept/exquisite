@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD)
+u# Product Requirements Document (PRD)
 
 ## Project: Exquisite Edibles E-Commerce Application
 

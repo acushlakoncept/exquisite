@@ -1,0 +1,954 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Project Infrastructure Setup",
+        "description": "Initialize monorepo structure with separate frontend and backend projects, configure development environment, and set up essential tooling",
+        "details": "Create monorepo structure using npm workspaces or Lerna. Setup frontend (React 18+ with Vite for fast builds), backend (Node.js 18+ with Express), and shared packages. Initialize package.json files, configure TypeScript, ESLint, Prettier. Setup environment configuration with dotenv. Create development scripts for concurrent frontend/backend development.",
+        "testStrategy": "Verify all packages install correctly, development servers start without errors, and TypeScript compilation works across all packages",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Initialize Monorepo Structure and Workspace Configuration",
+            "description": "Set up npm workspaces structure with root package.json and configure workspace dependencies for frontend, backend, and shared packages",
+            "dependencies": [],
+            "details": "Create root package.json with workspaces configuration. Initialize packages/frontend, packages/backend, and packages/shared directories. Configure workspace scripts for concurrent development. Setup package.json files in each workspace with appropriate names and versions. Configure npm workspace commands for cross-package dependency management.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Frontend Project Setup with React 18 and Vite",
+            "description": "Initialize React 18+ application with Vite build tool, configure TypeScript, and setup development server",
+            "dependencies": [],
+            "details": "Create Vite project with React 18+ template in packages/frontend. Configure TypeScript with strict mode and React types. Setup Vite config for development server, HMR, and build optimization. Install React dependencies including React Router, React Query. Configure Vite plugins for TypeScript, React, and development tools. Create basic project structure with src/components, src/pages, src/hooks directories.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Backend Project Setup with Node.js and Express",
+            "description": "Initialize Node.js 18+ backend with Express framework, TypeScript configuration, and basic server structure",
+            "dependencies": [],
+            "details": "Create Express server setup in packages/backend with TypeScript configuration. Install Node.js 18+ compatible dependencies including Express, cors, helmet, dotenv. Configure TypeScript with Node.js types and ES2022 target. Setup Express middleware stack with CORS, JSON parsing, security headers. Create basic route structure and error handling middleware. Configure nodemon for development auto-restart.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Shared Package Configuration and TypeScript Setup",
+            "description": "Create shared package for common types, utilities, and configurations used across frontend and backend",
+            "dependencies": [],
+            "details": "Initialize packages/shared with TypeScript configuration for shared types and utilities. Create common interfaces for User, Product, Order entities. Setup build process for shared package compilation. Configure TypeScript path mapping for easy imports in frontend and backend. Create utility functions for validation, formatting, and common business logic. Setup package exports for proper module resolution.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Development Tooling Configuration",
+            "description": "Configure ESLint, Prettier, and development scripts for consistent code quality across all packages",
+            "dependencies": [],
+            "details": "Setup ESLint configuration with TypeScript, React, and Node.js rules. Configure Prettier with consistent formatting rules across all packages. Create .eslintrc.js and .prettierrc files in root with workspace-aware configurations. Setup pre-commit hooks with husky and lint-staged. Configure VS Code settings for consistent development experience. Create npm scripts for linting, formatting, and type checking across all workspaces.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Environment Configuration and Secrets Management",
+            "description": "Setup environment variables management with dotenv, create configuration templates, and establish security practices",
+            "dependencies": [],
+            "details": "Configure dotenv for environment variable management in backend. Create .env.example files with required variables for development, staging, and production. Setup environment validation using joi or similar library. Configure environment-specific settings for database URLs, API keys, JWT secrets. Create configuration loader utility in shared package. Implement proper secrets management practices and .gitignore configuration.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Development Scripts and Concurrent Server Setup",
+            "description": "Create npm scripts for concurrent frontend and backend development with proper process management",
+            "dependencies": [],
+            "details": "Install concurrently package for running multiple development servers. Create root package.json scripts for starting frontend and backend simultaneously. Configure proxy settings in Vite for API requests to backend during development. Setup development database initialization scripts. Create scripts for building, testing, and cleaning all packages. Configure port management to avoid conflicts between frontend (3000) and backend (5000) servers.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 8,
+            "title": "Testing Infrastructure and Validation Setup",
+            "description": "Configure testing frameworks, validation scripts, and CI/CD preparation for the monorepo structure",
+            "dependencies": [],
+            "details": "Setup Jest for backend testing with TypeScript support. Configure Vitest for frontend component testing. Create test scripts that work across all packages. Setup testing databases and mock data. Configure Playwright for end-to-end testing preparation. Create validation scripts to ensure all packages install correctly, TypeScript compiles without errors, and development servers start successfully. Setup package dependency validation and circular dependency detection.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Database Schema and Backend Foundation",
+        "description": "Design PostgreSQL database schema, setup Prisma ORM, and create core backend structure with authentication middleware",
+        "status": "pending",
+        "dependencies": [
+          1
+        ],
+        "priority": "high",
+        "details": "Install Prisma ORM (latest version) with dual-database support: PostgreSQL for production and SQLite for local testing/development. Configure Prisma to switch between databases based on NODE_ENV. Design schema for Users, Products, Orders, OrderItems, CartItems that works across both database types. Implement JWT authentication with bcrypt for password hashing. Setup Express server with CORS, helmet for security. Create database connection with environment-based switching, migrations for both databases, and seed data for products using existing images from /images directory (granola, yogurt, juices, banana bread, honey, etc.). Configure middleware for authentication, logging, and error handling. Add database migration scripts that work for both SQLite and PostgreSQL.",
+        "testStrategy": "Unit tests for database models, authentication middleware, and API endpoint structure using Jest with SQLite for faster test execution. Integration tests for database connectivity and CRUD operations on both database types. Test database switching logic between development (SQLite) and production (PostgreSQL)",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "",
+            "description": "",
+            "status": "pending",
+            "dependencies": [],
+            "details": "Setup Prisma with separate schema configurations for PostgreSQL (production) and SQLite (development/testing)",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "",
+            "description": "",
+            "status": "pending",
+            "dependencies": [],
+            "details": "Create Users, Products, Orders, OrderItems, CartItems models avoiding database-specific features",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "",
+            "description": "",
+            "status": "pending",
+            "dependencies": [],
+            "details": "Configure Prisma client to use SQLite for local development and PostgreSQL for production based on NODE_ENV",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "",
+            "description": "",
+            "status": "pending",
+            "dependencies": [],
+            "details": "Implement secure authentication using JWT tokens and bcrypt password hashing",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "",
+            "description": "",
+            "status": "pending",
+            "dependencies": [],
+            "details": "Setup CORS, helmet, and other security middleware for the Express server",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "",
+            "description": "",
+            "status": "pending",
+            "dependencies": [],
+            "details": "Generate and test migration scripts that work correctly on both database systems",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "",
+            "description": "",
+            "status": "pending",
+            "dependencies": [],
+            "details": "Create seed scripts that populate Products table using images from /images directory (granola, yogurt products, juices, banana bread, honey, trail mix, etc.)",
+            "testStrategy": ""
+          },
+          {
+            "id": 8,
+            "title": "",
+            "description": "",
+            "status": "pending",
+            "dependencies": [],
+            "details": "Configure comprehensive logging and error handling middleware for the Express application",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Product Management API",
+        "description": "Build comprehensive product catalog API with search, filtering, and inventory management capabilities",
+        "details": "Create REST endpoints for product CRUD operations. Implement advanced search with full-text search using PostgreSQL's built-in capabilities. Add filtering by category, price range, nutritional info. Setup pagination with cursor-based approach. Integrate with Cloudinary for image management using cloudinary v1.41.0+. Create endpoints: GET /api/products, GET /api/products/:id, POST /api/products (admin), PUT /api/products/:id (admin), DELETE /api/products/:id (admin).",
+        "testStrategy": "API testing with Supertest, validate all CRUD operations, search functionality, and admin authorization. Test image upload/deletion with Cloudinary",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Basic Product CRUD API Endpoints",
+            "description": "Implement core REST endpoints for product management with proper validation and error handling",
+            "dependencies": [],
+            "details": "Create Express routes for GET /api/products, GET /api/products/:id, POST /api/products (admin only), PUT /api/products/:id (admin only), and DELETE /api/products/:id (admin only). Implement request validation using Joi or express-validator for product data including name, description, price, category, nutritional_info, and inventory_count. Add proper HTTP status codes and error responses. Include admin authorization middleware to protect write operations.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "PostgreSQL Full-Text Search Implementation",
+            "description": "Implement advanced search functionality using PostgreSQL's built-in full-text search capabilities",
+            "dependencies": [
+              "3.1"
+            ],
+            "details": "Setup PostgreSQL full-text search using to_tsvector and to_tsquery functions. Create search indexes on product name, description, and tags columns. Implement search ranking with ts_rank for result relevance. Add support for search suggestions and autocomplete functionality. Handle special characters and search term stemming. Create GET /api/products/search endpoint with query parameter support.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Advanced Filtering and Pagination System",
+            "description": "Build comprehensive filtering system with cursor-based pagination for optimal performance",
+            "dependencies": [
+              "3.1"
+            ],
+            "details": "Implement filtering by category, price range (min/max), nutritional information (calories, protein, etc.), and inventory status. Setup cursor-based pagination using product ID or timestamp for consistent results. Add sorting options by price, popularity, created_date, and relevance. Include query parameter validation and sanitization. Optimize database queries with proper indexing strategy for filter combinations.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Cloudinary Integration for Image Management",
+            "description": "Integrate Cloudinary v1.41.0+ for product image upload, storage, and optimization",
+            "dependencies": [
+              "3.1"
+            ],
+            "details": "Setup Cloudinary configuration with API credentials. Implement image upload functionality with automatic format optimization (WebP, AVIF) and quality adjustment. Add image resize and crop capabilities for different display sizes (thumbnail, medium, large). Create image deletion functionality when products are removed. Implement secure upload with signed URLs and folder organization by product categories. Handle multiple images per product with proper ordering.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Admin Authorization Middleware and Security",
+            "description": "Implement robust admin authentication and authorization system for product management",
+            "dependencies": [
+              "3.1"
+            ],
+            "details": "Create admin role-based authentication middleware using JWT tokens. Implement user role verification with proper error handling for unauthorized access. Add request rate limiting for admin endpoints to prevent abuse. Setup CORS configuration for admin origins. Include audit logging for all admin actions (create, update, delete operations). Implement session management with token refresh capabilities for admin users.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Comprehensive API Testing Suite",
+            "description": "Create extensive test suite covering unit tests, integration tests, and browser automation with Playwright",
+            "dependencies": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4",
+              "3.5"
+            ],
+            "details": "Setup Jest for unit testing of individual functions and middleware. Create Supertest integration tests for all API endpoints including CRUD operations, search functionality, filtering, and pagination. Test admin authorization scenarios and error handling. Implement Playwright browser tests for image upload flows and search interactions. Add performance testing for search and filtering with large datasets. Include test data seeding and cleanup procedures. Create separate test database configuration.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "User Authentication and Account Management API",
+        "description": "Implement secure user registration, login, password reset, and profile management with email notifications",
+        "details": "Build authentication endpoints using JWT with refresh tokens. Implement registration with email verification, secure login, password reset via email. Use nodemailer with a service like SendGrid for transactional emails. Create user profile management endpoints. Endpoints: POST /api/auth/register, POST /api/auth/login, POST /api/auth/refresh-token, POST /api/auth/forgot-password, PUT /api/users/profile. Add rate limiting with express-rate-limit.",
+        "testStrategy": "Test all authentication flows, email sending functionality, JWT token validation, and rate limiting. Mock email service for testing",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "JWT Token System Implementation",
+            "description": "Implement JWT token generation, validation, and refresh token mechanism with secure token storage and expiration handling",
+            "dependencies": [],
+            "details": "Create JWT utility functions for token generation and validation using jsonwebtoken library. Implement access tokens (15-30 min expiry) and refresh tokens (7-30 days expiry) with secure HTTP-only cookie storage. Setup token blacklisting for logout functionality. Configure JWT secrets from environment variables. Create middleware for token validation and user authentication. Include comprehensive error handling for expired, invalid, or malformed tokens.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "User Registration with Email Verification",
+            "description": "Build secure user registration endpoint with email verification workflow and activation link system",
+            "dependencies": [
+              "4.1"
+            ],
+            "details": "Create POST /api/auth/register endpoint with input validation (email format, password strength, required fields). Hash passwords using bcrypt with salt rounds 12+. Generate email verification tokens with expiration (24 hours). Setup email templates for verification emails using nodemailer with SendGrid integration. Implement email verification endpoint GET /api/auth/verify-email/:token. Store user as inactive until email verification. Include duplicate email prevention and comprehensive error handling.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Login and Refresh Token Handling",
+            "description": "Implement secure login endpoint with credential validation and refresh token mechanism",
+            "dependencies": [
+              "4.1"
+            ],
+            "details": "Create POST /api/auth/login endpoint with email/password validation. Verify user account is active (email verified). Compare passwords using bcrypt. Generate and return access and refresh tokens. Implement POST /api/auth/refresh-token endpoint for token renewal. Add logout functionality POST /api/auth/logout with token blacklisting. Include account lockout after failed attempts (5 attempts, 15-minute lockout). Add login attempt logging for security monitoring.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Password Reset Workflow with Email Integration",
+            "description": "Build complete password reset system with secure email-based token verification",
+            "dependencies": [
+              "4.1"
+            ],
+            "details": "Create POST /api/auth/forgot-password endpoint that generates secure reset tokens (UUID v4) with 1-hour expiration. Send password reset emails with nodemailer/SendGrid containing reset links. Implement POST /api/auth/reset-password endpoint that validates reset tokens and updates passwords. Include rate limiting for reset requests (max 3 per hour per email). Add password strength validation and confirmation matching. Invalidate reset tokens after successful use.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "User Profile Management Endpoints",
+            "description": "Create user profile management system with secure data updates and validation",
+            "dependencies": [
+              "4.1",
+              "4.3"
+            ],
+            "details": "Implement GET /api/users/profile for authenticated users to retrieve profile data. Create PUT /api/users/profile for profile updates (name, phone, address). Add PUT /api/users/change-password with current password verification. Include email change workflow with verification (PUT /api/users/change-email). Implement profile image upload with Cloudinary integration. Add input validation and sanitization for all profile fields. Include audit logging for profile changes.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Rate Limiting and Security Implementation",
+            "description": "Implement comprehensive rate limiting and security measures for authentication endpoints",
+            "dependencies": [],
+            "details": "Setup express-rate-limit middleware with different limits per endpoint (login: 5/15min, register: 3/hour, password-reset: 3/hour, profile-update: 10/hour). Implement IP-based and user-based rate limiting. Add helmet middleware for security headers. Setup CORS with proper origin restrictions. Implement request logging and security monitoring. Add brute force protection with progressive delays. Include CSRF protection for state-changing operations.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Authentication Testing and Security Validation",
+            "description": "Comprehensive testing suite covering all authentication flows, security measures, and email functionality",
+            "dependencies": [
+              "4.1",
+              "4.2",
+              "4.3",
+              "4.4",
+              "4.5",
+              "4.6"
+            ],
+            "details": "Create unit tests for JWT utilities, password hashing, and token validation using Jest. Build integration tests for all authentication endpoints using Supertest with test database. Mock email service (SendGrid) for testing verification and reset emails. Test rate limiting effectiveness and security headers. Create Playwright browser tests for complete user registration and login flows. Include security testing for SQL injection, XSS, and CSRF vulnerabilities. Test concurrent user scenarios and token refresh race conditions.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Shopping Cart and Order Management API",
+        "description": "Build cart management system and order processing workflow with inventory tracking",
+        "details": "Create cart management endpoints with persistent storage for logged-in users and session storage for guests. Implement order creation with inventory validation, order status tracking (pending, confirmed, processing, shipped, delivered). Add order history endpoints. Endpoints: GET/POST/PUT/DELETE /api/cart, POST /api/orders, GET /api/orders, GET /api/orders/:id, PUT /api/orders/:id/status (admin). Implement atomic operations for inventory management.",
+        "testStrategy": "Test cart persistence, order creation with inventory validation, concurrent order processing, and admin order management functionality",
+        "priority": "high",
+        "dependencies": [
+          3,
+          4
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Cart Storage System with Dual Persistence",
+            "description": "Build cart management with persistent storage for authenticated users and session storage for guests, including cart item CRUD operations",
+            "dependencies": [],
+            "details": "Create cart models and repositories for both database persistence (authenticated users) and session storage (guests). Implement cart item operations: add, update, remove items with quantity management. Setup cart validation for product availability and pricing. Create middleware to handle cart context switching between user types. Include cart expiry mechanisms for session carts and cleanup jobs for abandoned carts.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Build Cart Management API Endpoints",
+            "description": "Develop RESTful API endpoints for cart operations supporting both authenticated and guest users",
+            "dependencies": [
+              "5.1"
+            ],
+            "details": "Create cart API endpoints: GET /api/cart (retrieve cart), POST /api/cart (add item), PUT /api/cart/:itemId (update quantity), DELETE /api/cart/:itemId (remove item), DELETE /api/cart (clear cart). Implement cart merging logic when guest users authenticate. Add cart item validation, price calculation, and tax computation. Include comprehensive error handling and response formatting.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Implement Order Creation and Inventory Validation",
+            "description": "Build order creation system with atomic inventory management and concurrent order processing safeguards",
+            "dependencies": [
+              "5.1"
+            ],
+            "details": "Create order creation workflow with inventory validation using database transactions. Implement atomic inventory deduction with pessimistic locking to prevent overselling. Add order model with status tracking (pending, confirmed, processing, shipped, delivered). Include order validation for product availability, pricing accuracy, and payment requirements. Setup concurrent order processing safeguards with proper error handling and rollback mechanisms.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Build Order Management API and Status Workflow",
+            "description": "Develop order management endpoints with status tracking and admin controls for order processing",
+            "dependencies": [
+              "5.3"
+            ],
+            "details": "Create order API endpoints: POST /api/orders (create order), GET /api/orders (list user orders with pagination), GET /api/orders/:id (order details), PUT /api/orders/:id/status (admin status updates). Implement order status workflow management with validation rules for status transitions. Add order cancellation logic with inventory restoration. Include order notifications and status change logging.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Implement Order History and Retrieval System",
+            "description": "Build comprehensive order history management with filtering, pagination, and detailed order tracking",
+            "dependencies": [
+              "5.4"
+            ],
+            "details": "Create order history endpoints with advanced filtering by date range, status, and order value. Implement cursor-based pagination for efficient large dataset handling. Add order search functionality and sorting options. Include order details with item breakdown, payment information, and shipping details. Setup order analytics for admin dashboard integration.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Comprehensive Testing Suite for Cart and Order Systems",
+            "description": "Implement complete testing coverage including unit tests, integration tests, and end-to-end scenarios using Playwright",
+            "dependencies": [
+              "5.2",
+              "5.4",
+              "5.5"
+            ],
+            "details": "Create unit tests for cart and order services, repositories, and utilities. Build integration tests for API endpoints testing authentication, authorization, and business logic. Implement Playwright end-to-end tests covering complete cart-to-order workflow, concurrent user scenarios, and inventory management edge cases. Add performance tests for high-load cart operations and order processing. Include test data factories and cleanup procedures for consistent test environments.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Payment Integration with Paystack and Monnify",
+        "description": "Integrate Nigerian payment gateways for card payments, bank transfers, and payment verification",
+        "details": "Integrate Paystack SDK (latest version) and Monnify API for Nigerian payments. Implement payment initialization, webhook handling for payment verification, and payment status updates. Support card payments, bank transfers, and USSD. Create secure webhook endpoints with signature verification. Add payment retry logic and failure handling. Endpoints: POST /api/payments/initialize, POST /api/payments/verify, POST /api/webhooks/paystack, POST /api/webhooks/monnify.",
+        "testStrategy": "Test payment initialization, webhook verification with test signatures, payment status updates, and error handling scenarios. Use sandbox environments",
+        "priority": "high",
+        "dependencies": [
+          5
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Paystack SDK Integration Setup",
+            "description": "Install and configure Paystack SDK with secure API key management and environment setup",
+            "dependencies": [],
+            "details": "Install latest Paystack SDK, configure environment variables for public/secret keys, setup secure key management for development/production environments. Implement Paystack client initialization with proper error handling and timeout configurations. Add TypeScript definitions for Paystack SDK if needed.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Monnify API Integration Setup",
+            "description": "Implement Monnify API client with authentication and request handling infrastructure",
+            "dependencies": [],
+            "details": "Create Monnify API client class with proper authentication headers, base URL configuration, and request/response interceptors. Implement error handling for API rate limits and network failures. Setup environment variables for Monnify API credentials and contract codes. Add request logging and debugging utilities.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Payment Initialization Endpoints",
+            "description": "Create secure payment initialization endpoints for both Paystack and Monnify with validation",
+            "dependencies": [
+              "6.1",
+              "6.2"
+            ],
+            "details": "Implement POST /api/payments/initialize endpoint with payment provider selection (Paystack/Monnify). Add request validation for amount, currency, customer details, and callback URLs. Implement payment reference generation with collision prevention. Add support for payment metadata including order details and customer information. Include comprehensive input sanitization and rate limiting.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Secure Webhook Endpoints with Signature Verification",
+            "description": "Implement webhook endpoints with cryptographic signature verification for both payment providers",
+            "dependencies": [
+              "6.1",
+              "6.2"
+            ],
+            "details": "Create POST /api/webhooks/paystack and POST /api/webhooks/monnify endpoints with signature verification using provider-specific secret keys. Implement hash validation using HMAC-SHA256 for Paystack and appropriate method for Monnify. Add webhook payload parsing, event type handling, and duplicate event prevention. Include comprehensive error logging and monitoring.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Payment Status Management System",
+            "description": "Build comprehensive payment status tracking and database management system",
+            "dependencies": [
+              "6.3",
+              "6.4"
+            ],
+            "details": "Create payment status enumeration (pending, processing, success, failed, cancelled). Implement database schema for payment records with proper indexing. Build payment status update logic with atomic transactions. Create GET /api/payments/:reference endpoint for status queries. Add payment history tracking and audit trail functionality with timestamp logging.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Payment Verification and Validation System",
+            "description": "Implement POST /api/payments/verify endpoint with comprehensive payment validation",
+            "dependencies": [
+              "6.3",
+              "6.5"
+            ],
+            "details": "Create payment verification endpoint that validates payment references against both providers. Implement double verification by checking webhook data against direct API queries. Add amount validation to prevent payment manipulation. Include customer verification and order matching logic. Implement comprehensive fraud detection checks and suspicious transaction flagging.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Payment Retry Logic and Error Handling",
+            "description": "Build robust retry mechanisms and comprehensive error handling for payment failures",
+            "dependencies": [
+              "6.5",
+              "6.6"
+            ],
+            "details": "Implement exponential backoff retry logic for failed payment verifications. Create error categorization (temporary vs permanent failures). Build automatic retry scheduling with configurable limits. Add fallback payment provider switching logic. Implement comprehensive error logging with structured data for monitoring and debugging. Include user-friendly error messages and recovery suggestions.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 8,
+            "title": "Payment Testing Suite and Sandbox Integration",
+            "description": "Create comprehensive testing suite with sandbox environments and automated payment flow testing",
+            "dependencies": [
+              "6.3",
+              "6.4",
+              "6.6",
+              "6.7"
+            ],
+            "details": "Setup Paystack and Monnify sandbox environments with test credentials. Create unit tests for payment initialization, webhook verification, and status management. Implement integration tests for complete payment flows including success/failure scenarios. Add Playwright tests for frontend payment integration. Create mock webhook testing utilities and automated signature verification tests. Include performance testing for payment endpoints and comprehensive error scenario testing.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Frontend Component Library with Storybook",
+        "description": "Build reusable React component library with Storybook documentation and GSAP animations",
+        "details": "Setup Storybook 7.5+ with React 18. Create atomic design components: Button, Input, Card, Modal, Loader, etc. Implement GSAP 3.12+ animations with gsap/React integration. Setup component variants, props documentation, and accessibility features. Use CSS-in-JS with styled-components or emotion. Implement design tokens for colors, typography, spacing. Add responsive design utilities and animation respect for prefers-reduced-motion.",
+        "testStrategy": "Visual regression testing with Chromatic, component interaction testing with Testing Library, accessibility testing with axe-core, and animation performance validation",
+        "priority": "medium",
+        "dependencies": [
+          1
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Storybook Setup and Configuration",
+            "description": "Initialize Storybook 7.5+ with React 18, configure build settings, addons, and development environment",
+            "dependencies": [],
+            "details": "Install Storybook 7.5+ with React 18 support. Configure main.js and preview.js files. Setup essential addons: @storybook/addon-essentials, @storybook/addon-a11y, @storybook/addon-viewport. Configure TypeScript support and webpack settings. Setup build scripts and development server. Configure Chromatic for visual regression testing. Test initial setup with sample component.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Design Token System Implementation",
+            "description": "Establish design tokens for colors, typography, spacing, and breakpoints using CSS-in-JS approach",
+            "dependencies": [
+              "7.1"
+            ],
+            "details": "Create design token system with colors (primary, secondary, neutrals for Exquisite Edibles branding), typography scales, spacing system, and responsive breakpoints. Implement with styled-components or emotion. Setup theme provider and context. Create token documentation in Storybook. Include health-focused color palette suitable for food products. Implement dark/light mode support. Test token consistency across components.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Atomic Design Components Development",
+            "description": "Build foundational atomic components: Button, Input, Card, Modal, Loader with variants and props",
+            "dependencies": [
+              "7.2"
+            ],
+            "details": "Create atomic components following atomic design methodology. Button: variants (primary, secondary, ghost), sizes, loading states. Input: text, email, password, textarea with validation states. Card: product card, info card with image support. Modal: overlay, animations, accessibility. Loader: spinner, skeleton for product loading. Implement proper prop interfaces with TypeScript. Add comprehensive prop controls in Storybook stories.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "GSAP Animation Integration",
+            "description": "Integrate GSAP 3.12+ with React components, implement animation utilities and respect user preferences",
+            "dependencies": [
+              "7.3"
+            ],
+            "details": "Install GSAP 3.12+ with React integration packages. Create animation utilities and hooks for component transitions. Implement page transitions, micro-interactions for buttons/cards, and loading animations. Respect prefers-reduced-motion user preference. Create animation documentation in Storybook with controls. Test performance impact and smooth 60fps animations. Implement lazy loading animations for product galleries.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Accessibility and Component Documentation",
+            "description": "Implement WCAG compliance, screen reader support, and comprehensive component documentation",
+            "dependencies": [
+              "7.3",
+              "7.4"
+            ],
+            "details": "Add ARIA labels, roles, and properties to all components. Implement keyboard navigation support. Setup axe-core for accessibility testing. Create comprehensive component documentation with usage examples, props tables, and accessibility guidelines. Test with screen readers and keyboard navigation. Ensure color contrast compliance for food product context. Document component variants and use cases in Storybook.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Responsive Design and E-commerce Utilities",
+            "description": "Implement responsive design utilities, grid systems, and e-commerce specific components",
+            "dependencies": [
+              "7.2",
+              "7.3"
+            ],
+            "details": "Create responsive utility classes and mixins. Implement CSS Grid/Flexbox layouts for product galleries, cart layouts, and checkout forms. Build e-commerce specific components: ProductCard with nutrition info, CartItem, PriceDisplay with currency formatting, RatingStars, QuantitySelector. Test responsive behavior across mobile, tablet, desktop. Implement touch-friendly interactions for mobile commerce.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Testing Suite and Visual Regression Setup",
+            "description": "Setup comprehensive testing with Jest, Testing Library, Playwright, and visual regression testing",
+            "dependencies": [
+              "7.5",
+              "7.6"
+            ],
+            "details": "Setup Jest with Testing Library for component unit tests. Implement Playwright integration for browser testing of interactive components. Configure Chromatic for visual regression testing of all component variants. Test animation performance and accessibility compliance. Create test utilities for common e-commerce scenarios (product selection, cart updates). Setup CI/CD integration for automated testing. Test components across different browsers and devices.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "E-commerce Frontend Application",
+        "description": "Build main shopping interface with product browsing, cart management, and checkout flow",
+        "details": "Create React application with React Router 6.8+ for SPA navigation. Implement pages: Home, Products (with search/filter), Product Details, Cart, Checkout, Account. Use React Query v4+ for API state management and caching. Implement responsive design with CSS Grid/Flexbox. Add GSAP page transitions and micro-interactions. Setup form validation with react-hook-form. Implement product image galleries with zoom functionality.",
+        "testStrategy": "End-to-end testing with Playwright, component integration tests, performance testing with Lighthouse, and accessibility compliance testing",
+        "priority": "medium",
+        "dependencies": [
+          7,
+          3,
+          5
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "React Application Setup with Routing Foundation",
+            "description": "Initialize React application with Vite, setup React Router 6.8+ for SPA navigation, and configure basic project structure",
+            "dependencies": [],
+            "details": "Create React 18+ application using Vite for fast development builds. Install and configure React Router 6.8+ with BrowserRouter setup. Create basic route structure for Home, Products, Product Details, Cart, Checkout, and Account pages. Setup TypeScript configuration, ESLint, and Prettier. Configure environment variables and development server. Create basic layout components and navigation structure.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Product Catalog with Search and Filtering",
+            "description": "Build comprehensive product listing page with advanced search functionality, category filtering, and sorting options",
+            "dependencies": [
+              "8.1"
+            ],
+            "details": "Create Products page component with grid/list view toggle. Implement search functionality with debounced input handling. Add category filtering, price range filtering, and sorting options (price, name, popularity). Use React Query v4+ for data fetching and caching. Implement pagination or infinite scroll for large product catalogs. Add loading states and error handling. Include product card components with image, price, rating display.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Product Detail Pages with Image Galleries",
+            "description": "Create detailed product pages with zoom-enabled image galleries, product information, and add-to-cart functionality",
+            "dependencies": [
+              "8.1"
+            ],
+            "details": "Build ProductDetail component with dynamic routing. Implement image gallery with zoom functionality using libraries like react-image-zoom or custom implementation. Add product information display (name, price, description, ingredients for food products). Create quantity selector and add-to-cart functionality. Include product reviews and ratings display. Setup breadcrumb navigation and related products section.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Shopping Cart Interface and Management",
+            "description": "Develop shopping cart UI with item management, quantity updates, and cart persistence",
+            "dependencies": [
+              "8.1"
+            ],
+            "details": "Create Cart page with item listing, quantity controls, and remove functionality. Implement cart state management using React Query mutations. Add cart summary with subtotal, tax, and total calculations. Create mini-cart component for header display. Implement cart persistence for authenticated users and session storage for guests. Add empty cart state and loading indicators. Include promotional code input functionality.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Checkout Flow Implementation",
+            "description": "Build complete checkout process with form validation, payment integration, and order confirmation",
+            "dependencies": [
+              "8.4"
+            ],
+            "details": "Create multi-step checkout flow (shipping info, payment, review). Implement form validation using react-hook-form with comprehensive validation rules. Integrate Paystack/Monnify payment gateways with secure payment handling. Add shipping address forms with validation. Create order review step with item summary and final pricing. Implement order confirmation page with order tracking information. Add loading states for payment processing.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "User Account Management Interface",
+            "description": "Develop user account pages including profile management, order history, and authentication forms",
+            "dependencies": [
+              "8.1"
+            ],
+            "details": "Create Account dashboard with profile information display. Build login/register forms with validation using react-hook-form. Implement order history page with order status tracking. Add profile editing functionality with form validation. Create password change functionality. Include address book management for shipping addresses. Add logout functionality and session management. Implement protected route guards for authenticated pages.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Responsive Design Implementation",
+            "description": "Implement comprehensive responsive design using CSS Grid and Flexbox for optimal mobile and desktop experiences",
+            "dependencies": [
+              "8.2",
+              "8.3",
+              "8.4",
+              "8.5",
+              "8.6"
+            ],
+            "details": "Apply responsive design principles across all components using CSS Grid and Flexbox. Implement mobile-first approach with breakpoints for tablet and desktop. Optimize product grids for different screen sizes. Create responsive navigation with mobile hamburger menu. Ensure checkout flow works seamlessly on mobile devices. Add touch-friendly interactions for mobile users. Test across multiple device sizes and browsers.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 8,
+            "title": "GSAP Animations and Micro-interactions",
+            "description": "Integrate GSAP 3.12+ for page transitions, loading animations, and interactive micro-interactions throughout the application",
+            "dependencies": [
+              "8.7"
+            ],
+            "details": "Install and configure GSAP 3.12+ with React integration. Create page transition animations between routes. Implement product card hover animations and loading states. Add cart item addition/removal animations. Create smooth scroll animations for long pages. Implement form validation feedback animations. Add loading spinners and skeleton screens with GSAP. Ensure animations respect prefers-reduced-motion accessibility setting.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 9,
+            "title": "Comprehensive Testing and Quality Assurance",
+            "description": "Implement complete testing strategy including unit tests, integration tests, and end-to-end testing with Playwright",
+            "dependencies": [
+              "8.8"
+            ],
+            "details": "Setup Jest and React Testing Library for component unit tests. Create integration tests for cart functionality and checkout flow. Implement end-to-end tests using Playwright MCP server for critical user journeys. Add performance testing with Lighthouse for page load speeds. Implement accessibility testing with axe-core. Create visual regression tests for responsive design. Add form validation testing and error handling verification. Setup continuous integration testing pipeline.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Admin Dashboard Interface",
+        "description": "Build comprehensive admin panel for product, order, and inventory management",
+        "details": "Create admin-specific React application or protected routes. Implement dashboard with analytics overview, product management (CRUD with image upload), order management with status updates, inventory tracking. Use data visualization with recharts or similar. Add bulk operations for products, export functionality for orders. Implement admin authentication with role-based access. Create responsive data tables with sorting, filtering, and pagination.",
+        "testStrategy": "Admin workflow testing, role-based access validation, bulk operation testing, and dashboard performance with large datasets",
+        "priority": "medium",
+        "dependencies": [
+          7,
+          3,
+          5
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Admin Authentication and Role-Based Access Control",
+            "description": "Implement secure admin authentication system with role-based permissions and JWT token management",
+            "dependencies": [],
+            "details": "Create admin login/logout endpoints, implement JWT-based authentication middleware, design role hierarchy (super-admin, admin, moderator), create protected route guards for React components, implement permission-based UI rendering, add session management with refresh tokens. Include rate limiting for admin login attempts and audit logging for admin actions.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Admin Dashboard Analytics Overview",
+            "description": "Build comprehensive analytics dashboard with key business metrics and data visualization",
+            "dependencies": [
+              "9.1"
+            ],
+            "details": "Create dashboard layout with responsive grid system, implement key metrics widgets (total sales, orders, products, customers), integrate with recharts or similar for data visualization (line charts, bar charts, pie charts), add date range selectors, real-time data updates with WebSocket or polling, performance optimization for large datasets, mobile-responsive design with GSAP animations for smooth transitions.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Product Management Interface with CRUD Operations",
+            "description": "Develop comprehensive product management system with create, read, update, delete operations and image handling",
+            "dependencies": [
+              "9.1"
+            ],
+            "details": "Build product listing table with sorting, filtering, and pagination, create product creation/editing forms with validation, implement image upload with Cloudinary integration, add bulk operations (delete, update status, price changes), create product categories and tags management, implement product search and filtering, add inventory level indicators, include product variant management for size/flavor options.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Order Management System with Status Tracking",
+            "description": "Create order management interface with status updates, tracking, and customer communication",
+            "dependencies": [
+              "9.1"
+            ],
+            "details": "Build orders listing with advanced filtering (status, date, customer, payment method), implement order detail views with customer information, add order status update functionality (pending, processing, shipped, delivered, cancelled), create order export functionality (CSV, PDF), integrate email notifications for status changes, add order search capabilities, implement refund processing interface, include delivery tracking integration.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Inventory Tracking and Management Dashboard",
+            "description": "Develop inventory monitoring system with stock alerts and automated reordering suggestions",
+            "dependencies": [
+              "9.1",
+              "9.3"
+            ],
+            "details": "Create inventory dashboard with stock level visualization, implement low stock alerts and notifications, add inventory history tracking, create stock movement reports, implement barcode scanning capabilities, add supplier management interface, create automated reordering suggestions, include inventory valuation reports, add waste tracking for perishable items specific to food products.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Data Tables with Advanced Features",
+            "description": "Implement responsive data tables with sorting, filtering, pagination, and bulk operations",
+            "dependencies": [
+              "9.3",
+              "9.4"
+            ],
+            "details": "Create reusable data table component with TypeScript generics, implement column sorting (ascending/descending), add advanced filtering with multiple criteria, create pagination with page size options, add bulk selection and operations, implement column show/hide functionality, add data export capabilities (CSV, Excel), create responsive design for mobile viewing, include keyboard navigation and accessibility features.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Admin Dashboard Testing and Quality Assurance",
+            "description": "Comprehensive testing suite for admin dashboard functionality including unit, integration, and E2E tests",
+            "dependencies": [
+              "9.2",
+              "9.3",
+              "9.4",
+              "9.5",
+              "9.6"
+            ],
+            "details": "Write unit tests for all admin components using Jest and React Testing Library, create integration tests for API endpoints with Supertest, implement E2E tests with Playwright for complete admin workflows, add visual regression tests for dashboard components, test role-based access control thoroughly, validate bulk operations with large datasets, test responsive design across devices, include performance testing for data-heavy operations, create accessibility tests with axe-core.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Deployment and Production Setup",
+        "description": "Configure production deployment pipeline with hosting, monitoring, and performance optimization",
+        "details": "Setup deployment to Vercel (frontend), Railway/Render (backend), and Neon (PostgreSQL). Configure environment variables, HTTPS enforcement, and CORS for production. Implement CI/CD pipeline with GitHub Actions for automated testing and deployment. Add monitoring with tools like Sentry for error tracking. Setup database backups and migration strategies. Configure CDN for static assets and image optimization with Cloudinary auto-format and quality settings.",
+        "testStrategy": "Production deployment testing, performance validation (<2s load times), security scanning, backup/restore procedures, and monitoring alert verification",
+        "priority": "medium",
+        "dependencies": [
+          6,
+          8,
+          9
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Setup Hosting Platform Infrastructure",
+            "description": "Configure Vercel for frontend deployment, Railway/Render for backend API, and Neon PostgreSQL database with proper networking and security configurations",
+            "dependencies": [],
+            "details": "Create Vercel project with Next.js configuration and custom domain setup. Setup Railway/Render project for Node.js backend with auto-deploy from GitHub. Configure Neon PostgreSQL database with connection pooling and SSL. Setup proper networking between services with environment-specific URLs. Configure custom domains with SSL certificates and DNS records.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Environment Variables and Secrets Management",
+            "description": "Configure production environment variables, API keys, and database connections across all hosting platforms with proper security practices",
+            "dependencies": [
+              "10.1"
+            ],
+            "details": "Setup environment variables in Vercel dashboard for frontend (API URLs, Cloudinary keys). Configure Railway/Render environment variables for backend (database URL, JWT secrets, payment keys, Cloudinary config). Setup Neon database connection strings with proper permissions. Implement secure secrets management and rotation strategy. Configure CORS origins for production domains.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "CI/CD Pipeline with GitHub Actions",
+            "description": "Implement automated testing and deployment pipeline with GitHub Actions for both frontend and backend applications",
+            "dependencies": [
+              "10.2"
+            ],
+            "details": "Create GitHub Actions workflows for automated testing (Jest, Playwright), linting (ESLint), and type checking (TypeScript). Setup deployment triggers on main branch push. Implement build optimization and caching strategies. Configure staging and production deployment environments. Add deployment status notifications and rollback capabilities. Include database migration automation in pipeline.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Monitoring and Error Tracking Setup",
+            "description": "Integrate Sentry for error tracking and performance monitoring across frontend and backend applications",
+            "dependencies": [
+              "10.1"
+            ],
+            "details": "Setup Sentry projects for Next.js frontend and Node.js backend. Configure error boundaries in React components. Implement custom error logging for payment failures and API errors. Setup performance monitoring for Core Web Vitals and API response times. Configure alert notifications for critical errors. Add custom dashboards for e-commerce metrics (payment success rates, cart abandonment).",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Database Backup and Migration Strategies",
+            "description": "Implement automated database backups, migration management, and disaster recovery procedures for Neon PostgreSQL",
+            "dependencies": [
+              "10.1"
+            ],
+            "details": "Configure automated daily backups with Neon's built-in backup system. Setup point-in-time recovery capabilities. Implement database migration management with proper versioning. Create disaster recovery procedures and documentation. Setup backup monitoring and verification. Configure cross-region backup replication for critical data. Test backup restoration procedures regularly.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "CDN and Asset Optimization Configuration",
+            "description": "Configure Cloudinary CDN with automatic image optimization, format conversion, and delivery optimization for production performance",
+            "dependencies": [
+              "10.2"
+            ],
+            "details": "Setup Cloudinary auto-format and quality optimization (f_auto, q_auto). Configure responsive image delivery with w_auto and dpr_auto. Implement lazy loading and progressive image enhancement. Setup image transformations for different device sizes. Configure static asset caching strategies. Implement WebP/AVIF format support with fallbacks. Add image compression for upload optimization.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Production Security Configuration",
+            "description": "Implement comprehensive security measures including HTTPS enforcement, CORS configuration, rate limiting, and security headers",
+            "dependencies": [
+              "10.2",
+              "10.4"
+            ],
+            "details": "Configure HTTPS enforcement across all domains with HSTS headers. Setup proper CORS configuration for production origins. Implement rate limiting for API endpoints using express-rate-limit. Configure security headers (CSP, X-Frame-Options, X-Content-Type-Options). Setup API key validation and request signing for webhooks. Implement IP whitelisting for admin endpoints. Configure SSL/TLS certificates with auto-renewal.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 8,
+            "title": "Performance Optimization and Validation",
+            "description": "Implement and validate production performance optimizations with <2s load time targets and comprehensive testing",
+            "dependencies": [
+              "10.3",
+              "10.6",
+              "10.7"
+            ],
+            "details": "Configure Next.js production optimizations (image optimization, bundle splitting, ISR). Implement database query optimization and connection pooling. Setup performance monitoring with Core Web Vitals tracking. Configure GSAP animation performance optimization with will-change CSS properties. Run Lighthouse CI for automated performance testing. Implement service worker for offline capabilities. Validate <2s load time targets with real-world testing using Playwright performance tests.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2025-09-14T17:32:48.464Z",
+      "updated": "2025-09-14T17:32:48.464Z",
+      "description": "Tasks for master context"
+    }
+  }
+}
