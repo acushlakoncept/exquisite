@@ -2,9 +2,9 @@
 
 export const BRAND_COLORS = {
   lemonGreen: '#8FBC8F',
-  orange: '#FFA500',
-  brown: '#8B4513',
-  milky: '#F5F5DC',
+  exquisiteOrange: '#FFA500',
+  exquisiteBrown: '#8B4513',
+  exquisiteMilky: '#F5F5DC',
 } as const;
 
 export const PRODUCT_CATEGORIES = [
