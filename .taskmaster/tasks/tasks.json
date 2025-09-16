@@ -536,92 +536,127 @@
       {
         "id": 7,
         "title": "Frontend Component Library with Storybook",
-        "description": "Build reusable React component library with Storybook documentation and GSAP animations",
-        "details": "Setup Storybook 7.5+ with React 18. Create atomic design components: Button, Input, Card, Modal, Loader, etc. Implement GSAP 3.12+ animations with gsap/React integration. Setup component variants, props documentation, and accessibility features. Use CSS-in-JS with styled-components or emotion. Implement design tokens for colors, typography, spacing. Add responsive design utilities and animation respect for prefers-reduced-motion.",
-        "testStrategy": "Visual regression testing with Chromatic, component interaction testing with Testing Library, accessibility testing with axe-core, and animation performance validation",
-        "priority": "medium",
+        "description": "Build reusable React component library with Storybook documentation, GSAP animations, comprehensive image handling for Exquisite Edibles products, and Playwright MCP server integration for cross-browser testing",
+        "status": "pending",
         "dependencies": [
           1
         ],
-        "status": "pending",
+        "priority": "medium",
+        "details": "Setup Storybook 7.5+ with React 18. Create atomic design components with proper image handling: Button, Input, Card, Modal, Loader, Logo, ProductImage, ImageGallery. Implement GSAP 3.12+ animations with gsap/React integration. Setup component variants, props documentation, and accessibility features. Use Tailwind CSS with existing design tokens from packages/frontend/tailwind.config.js. Implement responsive design utilities and animation respect for prefers-reduced-motion. Add comprehensive image optimization and lazy loading for product catalog using /images directory assets. Integrate Playwright MCP server for automated cross-browser testing of Storybook components.",
+        "testStrategy": "Comprehensive testing with Playwright MCP server integration for cross-browser Storybook component testing, visual regression testing with Chromatic, component interaction testing with Testing Library, accessibility testing with axe-core, animation performance validation with Lighthouse, and image loading/optimization testing across Chrome, Firefox, and Safari",
         "subtasks": [
           {
             "id": 1,
-            "title": "Storybook Setup and Configuration",
-            "description": "Initialize Storybook 7.5+ with React 18, configure build settings, addons, and development environment",
-            "dependencies": [],
-            "details": "Install Storybook 7.5+ with React 18 support. Configure main.js and preview.js files. Setup essential addons: @storybook/addon-essentials, @storybook/addon-a11y, @storybook/addon-viewport. Configure TypeScript support and webpack settings. Setup build scripts and development server. Configure Chromatic for visual regression testing. Test initial setup with sample component.",
+            "title": "Storybook Setup and Configuration with Playwright MCP Integration",
+            "description": "Initialize Storybook 7.6.6 with React 18, configure build settings, addons, development environment with Tailwind CSS integration, and setup Playwright MCP server for automated testing",
             "status": "pending",
-            "testStrategy": ""
+            "dependencies": [],
+            "details": "Install Storybook 7.6.6 with React 18 support matching packages/frontend/package.json configuration. Configure main.js and preview.js files with Tailwind CSS integration using existing tailwind.config.js. Setup essential addons: @storybook/addon-essentials, @storybook/addon-a11y, @storybook/addon-viewport. Configure TypeScript support and Vite integration. Setup Playwright MCP server for automated browser testing integration. Configure build scripts and development server. Setup Chromatic for visual regression testing. Create mock image data and utilities for testing components with /images directory assets including logo_exquisite_edibles.JPG and product_*** images. Test initial setup with sample component across multiple browsers using Playwright MCP.",
+            "testStrategy": "Test Storybook setup with Playwright MCP server across Chrome, Firefox, and Safari. Verify addon functionality and Tailwind integration through automated browser testing."
           },
           {
             "id": 2,
-            "title": "Design Token System Implementation",
-            "description": "Establish design tokens for colors, typography, spacing, and breakpoints using CSS-in-JS approach",
-            "dependencies": [
-              "7.1"
-            ],
-            "details": "Create design token system with colors (primary, secondary, neutrals for Exquisite Edibles branding), typography scales, spacing system, and responsive breakpoints. Implement with styled-components or emotion. Setup theme provider and context. Create token documentation in Storybook. Include health-focused color palette suitable for food products. Implement dark/light mode support. Test token consistency across components.",
+            "title": "Design Token System and Image Assets Integration",
+            "description": "Establish design tokens using existing Tailwind config from packages/frontend/tailwind.config.js and integrate /images directory assets with proper type definitions",
             "status": "pending",
-            "testStrategy": ""
+            "dependencies": [
+              1
+            ],
+            "details": "Extend existing Tailwind design tokens from packages/frontend/tailwind.config.js with additional spacing, typography, and responsive breakpoints. Create TypeScript definitions for all images in /images directory including 40+ product images (product_honey.jpg, product_granola_500g.jpg, product_banana_bread variants, etc.) and logo_exquisite_edibles.JPG. Setup image path constants and utilities for different image sizes (thumbnail, medium, large). Implement theme provider context using existing Exquisite Edibles brand colors (lemon-green: #8FBC8F, exquisite-orange: #FFA500, exquisite-brown: #8B4513). Include health-focused color palette and custom animations from tailwind config. Create image optimization utilities with WebP/AVIF format support. Document token system in Storybook with Playwright MCP testing.",
+            "testStrategy": "Use Playwright MCP server to test design token consistency across browsers and verify image asset loading in different viewport sizes."
           },
           {
             "id": 3,
-            "title": "Atomic Design Components Development",
-            "description": "Build foundational atomic components: Button, Input, Card, Modal, Loader with variants and props",
-            "dependencies": [
-              "7.2"
-            ],
-            "details": "Create atomic components following atomic design methodology. Button: variants (primary, secondary, ghost), sizes, loading states. Input: text, email, password, textarea with validation states. Card: product card, info card with image support. Modal: overlay, animations, accessibility. Loader: spinner, skeleton for product loading. Implement proper prop interfaces with TypeScript. Add comprehensive prop controls in Storybook stories.",
+            "title": "Logo and Brand Image Components with Cross-Browser Testing",
+            "description": "Create Logo component using logo_exquisite_edibles.JPG with responsive sizing, accessibility features, and comprehensive Playwright MCP testing",
             "status": "pending",
-            "testStrategy": ""
+            "dependencies": [
+              2
+            ],
+            "details": "Build Logo component with logo_exquisite_edibles.JPG from /images directory. Implement responsive sizing variants (small, medium, large, full) using existing Tailwind spacing utilities. Add proper alt text and accessibility attributes. Create loading states and error fallbacks. Support different display contexts (header, footer, standalone). Implement lazy loading for performance. Add Storybook stories with all size variants and usage contexts. Test across different screen sizes and loading conditions using Playwright MCP server for Chrome, Firefox, and Safari. Verify accessibility compliance with automated axe-core testing through Playwright.",
+            "testStrategy": "Playwright MCP server testing for logo rendering, responsive behavior, accessibility compliance, and loading performance across multiple browsers and viewport sizes."
           },
           {
             "id": 4,
-            "title": "GSAP Animation Integration",
-            "description": "Integrate GSAP 3.12+ with React components, implement animation utilities and respect user preferences",
-            "dependencies": [
-              "7.3"
-            ],
-            "details": "Install GSAP 3.12+ with React integration packages. Create animation utilities and hooks for component transitions. Implement page transitions, micro-interactions for buttons/cards, and loading animations. Respect prefers-reduced-motion user preference. Create animation documentation in Storybook with controls. Test performance impact and smooth 60fps animations. Implement lazy loading animations for product galleries.",
+            "title": "Product Image Components with Gallery Support and Browser Testing",
+            "description": "Build ProductImage and ImageGallery components supporting 40+ product images from /images directory with optimization, zoom functionality, and comprehensive cross-browser testing",
             "status": "pending",
-            "testStrategy": ""
+            "dependencies": [
+              2
+            ],
+            "details": "Create ProductImage component supporting all product_*** images from /images directory (honey, granola variants, banana bread varieties, juices, parfait, trail mix, etc.). Implement multiple image variants (thumbnail, card, detail view). Build ImageGallery component with main image and thumbnail navigation. Add image zoom functionality for product details with GSAP 3.12.2 animations. Implement lazy loading with intersection observer. Create fallback images for missing products. Support proper aspect ratios for product cards (1:1, 4:3, 16:9). Add loading skeletons and error states. Include Storybook stories for different product categories. Use Playwright MCP server to test gallery interactions, zoom functionality, and touch gestures across desktop and mobile browsers.",
+            "testStrategy": "Playwright MCP server testing for image gallery functionality, zoom interactions, lazy loading, responsive behavior, and touch gesture support across Chrome, Firefox, and Safari on different devices."
           },
           {
             "id": 5,
-            "title": "Accessibility and Component Documentation",
-            "description": "Implement WCAG compliance, screen reader support, and comprehensive component documentation",
-            "dependencies": [
-              "7.3",
-              "7.4"
-            ],
-            "details": "Add ARIA labels, roles, and properties to all components. Implement keyboard navigation support. Setup axe-core for accessibility testing. Create comprehensive component documentation with usage examples, props tables, and accessibility guidelines. Test with screen readers and keyboard navigation. Ensure color contrast compliance for food product context. Document component variants and use cases in Storybook.",
+            "title": "Atomic Design Components with Image Integration and Cross-Browser Testing",
+            "description": "Build foundational atomic components: Button, Input, Card, Modal, Loader with proper image support, variants, and comprehensive Playwright MCP testing",
             "status": "pending",
-            "testStrategy": ""
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Create atomic components following atomic design methodology using existing Tailwind classes from packages/frontend/tailwind.config.js. Button: variants (primary, secondary, ghost), sizes, loading states with brand colors. Input: text, email, password, textarea with validation states. Card: product card with ProductImage integration, info card variants using exquisite shadow styles. Modal: overlay with image gallery support, GSAP animations, accessibility. Loader: spinner, skeleton loaders for image loading states. ProductCard: specialized card with nutrition info display, price formatting, image optimization for Exquisite Edibles products. Implement proper TypeScript interfaces. Add comprehensive Storybook stories with image examples. Test all components across browsers using Playwright MCP server with interaction testing and accessibility validation.",
+            "testStrategy": "Playwright MCP server testing for component interactions, accessibility compliance, visual consistency, and functionality across Chrome, Firefox, and Safari with different user scenarios."
           },
           {
             "id": 6,
-            "title": "Responsive Design and E-commerce Utilities",
-            "description": "Implement responsive design utilities, grid systems, and e-commerce specific components",
-            "dependencies": [
-              "7.2",
-              "7.3"
-            ],
-            "details": "Create responsive utility classes and mixins. Implement CSS Grid/Flexbox layouts for product galleries, cart layouts, and checkout forms. Build e-commerce specific components: ProductCard with nutrition info, CartItem, PriceDisplay with currency formatting, RatingStars, QuantitySelector. Test responsive behavior across mobile, tablet, desktop. Implement touch-friendly interactions for mobile commerce.",
+            "title": "GSAP Animation Integration with Image Loading and Performance Testing",
+            "description": "Integrate GSAP 3.12.2 with React components, implement animation utilities with image loading animations, user preference respect, and performance testing via Playwright MCP",
             "status": "pending",
-            "testStrategy": ""
+            "dependencies": [
+              5
+            ],
+            "details": "Install GSAP 3.12.2 with React integration packages matching packages/frontend/package.json. Create animation utilities and hooks for component transitions using existing Tailwind keyframes (fadeIn, slideUp, slideDown, scaleIn, bounceGentle). Implement page transitions, micro-interactions for buttons/cards, and image loading animations. Create smooth image reveal animations with GSAP. Respect prefers-reduced-motion user preference. Implement intersection observer animations for product galleries. Create animation documentation in Storybook with controls. Use Playwright MCP server to test animation performance, maintain 60fps animations, and validate reduced-motion preferences. Add image zoom animations and gallery transitions. Test performance impact with Lighthouse integration through Playwright.",
+            "testStrategy": "Playwright MCP server performance testing with Lighthouse integration for animation frame rates, memory usage, and reduced-motion compliance across browsers. Test GSAP animation consistency and timing."
           },
           {
             "id": 7,
-            "title": "Testing Suite and Visual Regression Setup",
-            "description": "Setup comprehensive testing with Jest, Testing Library, Playwright, and visual regression testing",
-            "dependencies": [
-              "7.5",
-              "7.6"
-            ],
-            "details": "Setup Jest with Testing Library for component unit tests. Implement Playwright integration for browser testing of interactive components. Configure Chromatic for visual regression testing of all component variants. Test animation performance and accessibility compliance. Create test utilities for common e-commerce scenarios (product selection, cart updates). Setup CI/CD integration for automated testing. Test components across different browsers and devices.",
+            "title": "Image Optimization and Cloudinary Integration with Cross-Browser Testing",
+            "description": "Implement advanced image optimization with WebP/AVIF support, responsive sizing, Cloudinary integration preparation, and comprehensive browser compatibility testing",
             "status": "pending",
-            "testStrategy": ""
+            "dependencies": [
+              4,
+              5
+            ],
+            "details": "Create image optimization utilities supporting WebP/AVIF formats with fallbacks to JPEG for /images directory assets. Implement responsive image sizing system (thumbnail: 150px, medium: 400px, large: 800px). Setup srcSet and sizes attributes for responsive images. Create image compression utilities for development. Prepare Cloudinary integration architecture for production use. Implement image lazy loading with intersection observer. Add progressive loading with low-quality image placeholders. Create image performance monitoring utilities. Use Playwright MCP server to test optimization across different devices, connection speeds, and browsers. Verify format fallback functionality and loading performance. Test responsive image behavior across viewport sizes.",
+            "testStrategy": "Playwright MCP server testing for image optimization, format support, responsive behavior, loading performance, and network throttling simulation across Chrome, Firefox, and Safari."
+          },
+          {
+            "id": 8,
+            "title": "Accessibility and Component Documentation with Image Support and Automated Testing",
+            "description": "Implement WCAG compliance for all components including image accessibility, screen reader support, comprehensive documentation, and automated accessibility testing via Playwright MCP",
+            "status": "pending",
+            "dependencies": [
+              6,
+              7
+            ],
+            "details": "Add ARIA labels, roles, and properties to all components including image components. Implement proper alt text system for product images with descriptive content for Exquisite Edibles products. Setup keyboard navigation for image galleries and modal components. Configure axe-core for accessibility testing including image accessibility. Create comprehensive component documentation with usage examples, props tables, and accessibility guidelines. Use Playwright MCP server to test with screen readers for image descriptions and gallery navigation. Ensure color contrast compliance for text over images using existing brand colors. Document image accessibility best practices in Storybook. Implement automated accessibility testing pipeline with axe-core integration through Playwright MCP.",
+            "testStrategy": "Playwright MCP server automated accessibility testing with axe-core integration, screen reader compatibility testing, keyboard navigation validation, and WCAG compliance verification across browsers."
+          },
+          {
+            "id": 9,
+            "title": "Responsive Design and E-commerce Image Utilities with Multi-Browser Testing",
+            "description": "Implement responsive design utilities, grid systems, e-commerce specific image components with Tailwind CSS, and comprehensive responsive testing via Playwright MCP",
+            "status": "pending",
+            "dependencies": [
+              7,
+              8
+            ],
+            "details": "Create responsive utility classes using Tailwind CSS from packages/frontend/tailwind.config.js for product galleries and cart layouts. Implement CSS Grid/Flexbox layouts for product image grids with proper spacing using existing spacing tokens. Build e-commerce specific components: ProductImageCard with nutrition info overlay, CartImageThumbnail, ProductImageZoom, ImageComparison for variants. Create touch-friendly image interactions for mobile commerce. Implement image carousel components with swipe gestures. Use Playwright MCP server to test responsive behavior across mobile, tablet, desktop viewports. Add image aspect ratio utilities and cropping options for consistent product displays. Test touch interactions and swipe gestures on mobile browsers.",
+            "testStrategy": "Playwright MCP server responsive testing across multiple viewport sizes, touch interaction testing on mobile browsers, and cross-browser layout consistency validation."
+          },
+          {
+            "id": 10,
+            "title": "Comprehensive Testing Suite with Playwright MCP Server Integration",
+            "description": "Setup comprehensive testing with Jest, Testing Library, and Playwright MCP server for image components, Storybook integration, visual regression testing, and performance validation",
+            "status": "pending",
+            "dependencies": [
+              8,
+              9
+            ],
+            "details": "Setup Jest with Testing Library for component unit tests including image loading scenarios. Integrate Playwright MCP server for comprehensive browser testing of all Storybook component stories across Chrome, Firefox, and Safari. Configure automated visual regression testing for all image component variants. Test image lazy loading, optimization, and error handling scenarios across browsers. Create test utilities for mocking image loads and testing different image states. Setup CI/CD integration for automated cross-browser testing. Test image accessibility compliance with axe-core integration through Playwright MCP. Create performance tests for image loading and GSAP animations with Lighthouse integration. Test components across different browsers and devices with various image formats. Implement automated Storybook story testing with Playwright MCP server. Test e-commerce component interactions, cart functionality, and checkout flow with image-heavy product pages.",
+            "testStrategy": "Playwright MCP server integration for automated cross-browser testing of all Storybook stories, visual regression testing with multiple browsers, performance testing with Lighthouse integration, accessibility testing with axe-core, and comprehensive e-commerce workflow testing."
           }
         ]
       },
@@ -666,7 +701,7 @@
             "dependencies": [
               "8.1"
             ],
-            "details": "Build ProductDetail component with dynamic routing. Implement image gallery with zoom functionality using libraries like react-image-zoom or custom implementation. Add product information display (name, price, description, ingredients for food products). Create quantity selector and add-to-cart functionality. Include product reviews and ratings display. Setup breadcrumb navigation and related products section.",
+            "details": "Build ProductDetail component with dynamic routing. Implement image gallery with zoom functionality using libraries like react-image-zoom or custom implementation. Add product information display (name, price, description, ingredients for food products). Create quantity selector and add-to-cart functionality. Include product reviews and ratings display. Setup breadcrumb navigation and related products section.\n<info added on 2025-09-16T09:50:12.496Z>\nI'll analyze the codebase first to understand the current structure and provide specific implementation details for the image handling requirements.Based on my analysis of the codebase, I can see this is a modern React TypeScript application using Vite, React Router 6, React Query, and Tailwind CSS. The backend already has Cloudinary integration (v1.41.0) in packages/backend/package.json:38, and there's a comprehensive set of product images in the /images directory. Here's the new content to append to the subtask details:\n\n**Image Asset Integration (Based on /images Directory Analysis):**\nCreate image mapping service connecting product variants to actual assets: banana bread (classic.jpg, chocolate.jpg, coconut_chocolate_classic_red_velvet.JPG, classy.JPG, double_chocolate_slices.jpg, healthy_nutty_oat.jpg), granola (250g.jpg, 500g.jpg, 70kg.jpg, all_sizes.jpg, all_sizes_2.jpg, bottles.JPG), juices (garden_green.JPG, pineapple.jpg, all_variants.JPG), yogurt products (greek_yorghurt.jpg, kids_yorghurt_drink.jpg), honey (honey.jpg, all_sizes.jpg), trail mix (trail_mix.jpg). Implement dynamic image path resolution based on product category and variant from packages/shared/src/types.ts:17-28 ProductCategory enum.\n\n**Enhanced Image Gallery Component Architecture:**\nExtend existing React 18 + Vite setup in packages/frontend with optimized image components. Create ImageGallery component with state management using Zustand (already in package.json:29). Implement progressive loading with Intersection Observer API for lazy loading. Build thumbnail navigation with GSAP 3.12+ animations (existing dependency packages/frontend/package.json:25) for smooth transitions between product variants. Add keyboard navigation (arrow keys, Enter, Escape) and ARIA labels for screen reader compatibility.\n\n**Production-Ready Image Optimization:**\nIntegrate with backend Cloudinary service (packages/backend/package.json:38) for automatic WebP/AVIF conversion and responsive breakpoints. Implement srcset generation for different screen densities (1x, 2x, 3x). Create image fallback chain: WebP → AVIF → JPG → placeholder. Add image preloading for next/previous gallery items. Setup proper aspect ratio containers (1:1 for thumbnails, 4:3 for main display) using Tailwind CSS aspect-ratio utilities.\n\n**Accessibility and Performance Features:**\nImplement descriptive alt text generation based on product data (name, category, variant). Add proper focus management for keyboard navigation in gallery modal. Create high contrast mode support for better visibility. Setup image error boundaries with graceful fallbacks to placeholder images. Optimize Core Web Vitals with proper image dimensions and loading strategies. Add zoom functionality with touch/mouse support and proper focus indicators for assistive technologies.\n</info added on 2025-09-16T09:50:12.496Z>",
             "status": "pending",
             "testStrategy": ""
           },
@@ -736,7 +771,7 @@
             "dependencies": [
               "8.8"
             ],
-            "details": "Setup Jest and React Testing Library for component unit tests. Create integration tests for cart functionality and checkout flow. Implement end-to-end tests using Playwright MCP server for critical user journeys. Add performance testing with Lighthouse for page load speeds. Implement accessibility testing with axe-core. Create visual regression tests for responsive design. Add form validation testing and error handling verification. Setup continuous integration testing pipeline.",
+            "details": "Setup Jest and React Testing Library for component unit tests. Create integration tests for cart functionality and checkout flow. Implement end-to-end tests using Playwright MCP server for critical user journeys. Add performance testing with Lighthouse for page load speeds. Implement accessibility testing with axe-core. Create visual regression tests for responsive design. Add form validation testing and error handling verification. Setup continuous integration testing pipeline.\n<info added on 2025-09-16T09:51:20.331Z>\nI'll analyze the codebase structure first to understand the current testing setup and project architecture, then provide a comprehensive update to the testing strategy.Based on my analysis of the codebase, I can now provide a comprehensive update to the testing strategy that leverages the existing infrastructure and aligns with the project's specific needs.\n\n**Enhanced Playwright MCP Integration:**\n- Configure Playwright MCP server for cross-browser testing (Chrome, Firefox, Safari) using existing frontend infrastructure at packages/frontend/\n- Integrate with current Vitest setup in packages/frontend/vitest.config.ts and test setup at packages/frontend/src/test/setup.ts\n- Test complete e-commerce user journeys leveraging actual product images from /images directory (41 product images including granola, honey, banana bread, juices, and parfait variants)\n- Cross-browser compatibility testing specifically for GSAP 3.12+ animations and image galleries with real product data\n\n**E-commerce Testing Scenarios with Real Assets:**\n- Product catalog browsing with actual product images (product_granola_all_sizes.jpg, product_honey_all_sizes.jpg, product_banana_bread_variants)\n- Product detail page testing with image galleries using real product shots from /images directory\n- Shopping cart interactions testing with image-heavy product listings\n- Checkout flow validation with product thumbnails and image optimization\n- User account management with profile image handling\n\n**Image-Specific Testing Integration:**\n- Performance testing with actual product images from /images directory (JPG, PNG formats, varying sizes)\n- Lazy loading functionality validation across browsers using real product gallery images\n- Test WebP/AVIF fallback optimization with existing product image assets\n- Accessibility validation for alt text and keyboard navigation with real product images\n- Responsive image behavior testing on mobile devices using actual product photography\n\n**Performance Testing with Real Data:**\n- Lighthouse CI integration for performance validation using actual product images and GSAP animations\n- Core Web Vitals testing with real image-heavy product pages\n- GSAP animation performance validation across browsers using current Tailwind design tokens from packages/frontend/tailwind.config.js\n- Component rendering performance with large image galleries from /images directory\n\n**Accessibility & Visual Testing:**\n- axe-core integration with existing @testing-library/jest-dom setup in packages/frontend/src/test/setup.ts\n- Screen reader compatibility testing with real product image galleries\n- Keyboard navigation testing for interactive elements using current component structure\n- Color contrast validation with Exquisite Edibles brand colors (lemon-green: #8FBC8F, exquisite-orange: #FFA500) from tailwind.config.js\n\n**Storybook Integration Enhancement:**\n- Visual regression testing for image components using Storybook 7.6.6 infrastructure\n- Interactive testing for image galleries and GSAP animations in Storybook environment\n- Component testing with real product images from /images directory\n- Cross-browser Storybook testing with Playwright MCP server integration\n</info added on 2025-09-16T09:51:20.331Z>",
             "status": "pending",
             "testStrategy": ""
           }
