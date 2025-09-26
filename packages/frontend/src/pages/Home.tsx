@@ -1,49 +1,32 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Product, formatCurrency, BRAND_COLORS } from '@exquisite/shared';
+import { BRAND_COLORS } from '@exquisite/shared';
+import { useProductStore, useCartStore } from '../stores';
+import { ProductCard } from '../components/product/ProductCard';
 
 const Home: React.FC = () => {
-  const featuredProducts: Product[] = [
-    {
-      id: '1',
-      name: 'Classic Granola',
-      description: 'Delicious homemade granola with oats, nuts, and honey',
-      price: 4000,
-      currency: 'NGN',
-      category: 'granola',
-      images: ['/images/product_granola_500g.jpg'],
-      inStock: true,
-      stockQuantity: 50,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-    {
-      id: '2',
-      name: 'Greek Yogurt',
-      description: 'Creamy Greek yogurt with natural ingredients',
-      price: 2600,
-      currency: 'NGN',
-      category: 'greek-yogurt',
-      images: ['/images/product_greek_yorghurt.jpg'],
-      inStock: true,
-      stockQuantity: 30,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-    {
-      id: '3',
-      name: 'Fresh Pineapple Juice',
-      description: 'Pure undiluted pineapple juice',
-      price: 2000,
-      currency: 'NGN',
-      category: 'fresh-juices',
-      images: ['/images/product_juice_pineapple.jpg'],
-      inStock: true,
-      stockQuantity: 25,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-  ];
+  const { getFeaturedProducts } = useProductStore();
+  const { addItem } = useCartStore();
+
+  const featuredProducts = getFeaturedProducts().slice(0, 6); // Show first 6 featured products
+
+  const handleAddToCart = (productId: string, variantId?: string, sweetenerId?: string) => {
+    const product = useProductStore.getState().getProduct(productId);
+    if (product) {
+      addItem({
+        id: `${productId}-${variantId || 'default'}`,
+        name: product.name,
+        price: product.price,
+        image: product.image,
+        selectedSize: variantId || product.sizes?.[0],
+        selectedSweetener: sweetenerId,
+      });
+    }
+  };
+
+  const handleQuickView = (productId: string) => {
+    window.location.href = `/products/${productId}`;
+  };
 
   return (
     <div className="min-h-screen">
@@ -168,31 +151,31 @@ const Home: React.FC = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredProducts.map((product) => (
-              <div key={product.id} className="card-hover">
-                <div className="aspect-w-16 aspect-h-12 mb-4">
-                  <div className="w-full h-48 bg-gray-200 rounded-lg flex items-center justify-center">
-                    <div 
-                      className="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-bold"
-                      style={{ backgroundColor: BRAND_COLORS.lemonGreen }}
-                    >
-                      {product.name.charAt(0)}
-                    </div>
-                  </div>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">{product.name}</h3>
-                <p className="text-gray-600 mb-4">{product.description}</p>
-                <div className="flex justify-between items-center">
-                  <span className="text-2xl font-bold text-lemon-green">
-                    {formatCurrency(product.price)}
-                  </span>
-                  <Link
-                    to={`/products/${product.id}`}
-                    className="btn-primary"
-                  >
-                    View Details
-                  </Link>
-                </div>
-              </div>
+              <ProductCard
+                key={product.id}
+                product={{
+                  id: product.id,
+                  name: product.name,
+                  description: product.description,
+                  image: product.image,
+                  category: product.category.toLowerCase(),
+                  inStock: product.inStock,
+                  isNew: product.featured,
+                  isOrganic: product.tags?.includes('organic'),
+                  variants: product.sizes?.map((size, index) => ({
+                    id: `${product.id}-${index}`,
+                    size: size,
+                    price: product.price,
+                  })) || [{ id: `${product.id}-0`, size: 'Standard', price: product.price }],
+                  sweetenerOptions: product.sweetenerOptions?.map((option, index) => ({
+                    id: `sweetener-${index}`,
+                    name: option,
+                    additionalCost: 0,
+                  })),
+                }}
+                onAddToCart={handleAddToCart}
+                onQuickView={handleQuickView}
+              />
             ))}
           </div>
           
