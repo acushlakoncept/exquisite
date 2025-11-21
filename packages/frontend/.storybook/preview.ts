@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/react'
+import { BrowserRouter } from 'react-router-dom'
 import '../src/styles/globals.css'
 
 const preview: Preview = {
@@ -19,6 +20,13 @@ const preview: Preview = {
       ],
     },
   },
+  decorators: [
+    (Story) => (
+      <BrowserRouter>
+        <Story />
+      </BrowserRouter>
+    ),
+  ],
   globalTypes: {
     theme: {
       description: 'Global theme for components',
